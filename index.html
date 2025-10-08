@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Jaan</title>
+<style>
+:root{
+  --bg1:#0b132b;
+  --bg2:#2b1a2f;
+  --rose1:#ffbfd2;
+  --rose2:#ff7aa2;
+  --gold:#f6c6a7;
+  --card-bg:rgba(255,255,255,0.98);
+  --accent:#ff6b8a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;font-family:Arial,sans-serif;background:radial-gradient(1200px 700px at 10% 10%, rgba(255,188,211,0.06), transparent), linear-gradient(180deg,var(--bg1), var(--bg2));overflow:hidden;color:#fff;}
+.stage{position:relative;width:100%;height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.typewriter-wrap{color:var(--rose1);text-align:center;padding:20px;backdrop-filter:blur(6px);border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,0.35);}
+.typewriter{border-right:2px solid rgba(255,255,255,0.14);display:inline-block;padding-right:5px;white-space:pre;animation:blink 0.8s infinite;}
+@keyframes blink{50%{border-color:transparent;}}
+.envelope {
+  width:200px;
+  height:130px;
+  background:linear-gradient(180deg,#fff,#ffeef3);
+  border-radius:12px;
+  position:relative;
+  cursor:pointer;
+  margin-top:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transform:scale(0.5) translateY(30px);
+  transition:all 0.9s ease;
+}
+.envelope.show {
+  opacity:1;
+  transform:scale(1) translateY(0);
+}
+.env-flap{position:absolute;top:0;left:0;right:0;height:64px;background:linear-gradient(180deg,#fff,#ffdfe8);border-top-left-radius:12px;border-top-right-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;transition:transform .6s;}
+.letter{position:absolute;left:14px;right:14px;top:34px;height:62px;background:white;border-radius:8px;transform:translateY(-6px);opacity:0;transition:all .6s;}
+.envelope.open .env-flap{transform:rotateX(180deg) translateY(-24px);}
+.envelope.open .letter{transform:translateY(-110px);opacity:1;}
+
+.teddy{
+  width:150px;
+  margin-top:20px;
+  opacity:0;
+  transform:scale(0.5) translateY(30px);
+  transition:all 0.9s ease;
+}
+.teddy.show{
+  opacity:1;
+  transform:scale(1) translateY(0);
+}
+
+.question{margin-top:10px;font-size:20px;color:#ffe6ef;opacity:0;transition:all .6s;}
+.question.show{opacity:1;}
+.btns{margin-top:10px;display:flex;gap:12px;justify-content:center;}
+.btn{padding:10px 18px;border-radius:999px;border:none;font-weight:700;background:linear-gradient(180deg,#fff,#ffeef3);color:var(--accent);cursor:pointer;transition:.2s;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+
+.rom-card{display:none;width:80%;max-width:800px;background:var(--card-bg);color:var(--accent);border-radius:16px;padding:18px;box-shadow:0 30px 80px rgba(18,12,20,0.6);margin-top:20px;}
+.card-inner{display:flex;gap:12px;}
+.collage{width:45%;display:flex;flex-wrap:wrap;gap:6px;}
+.collage img{width:48%;height:120px;object-fit:cover;border-radius:10px;}
+.card-msg{width:55%;padding:8px;font-size:1rem;line-height:1.5;}
+
+.final-scene{display:none;flex-direction:column;align-items:center;justify-content:center;margin-top:20px;}
+.final-scene.show{display:flex;}
+.final-scene h2{font-size:2.5rem;color:var(--gold);}
+.final-scene p{opacity:.9;color:#ffeef4;}
+
+.petal{position:fixed;top:-60px;font-size:22px;pointer-events:none;}
+
+@media(max-width:720px){.card-inner{flex-direction:column;}.collage{width:100%;}.card-msg{width:100%;}.collage img{height:100px;}}
+</style>
+</head>
+<body>
+
+<!-- Background music -->
+<audio id="bgMusic" src="Music/happy-birthday-254480.mp3" loop></audio>
+<button onclick="document.getElementById('bgMusic').play()" style="margin-top:10px;padding:6px 12px;border:none;border-radius:8px;cursor:pointer;background:#fff;color:#ff6b8a;font-weight:bold;">🎵 Play Music</button>
+
+<div class="stage">
+  <div id="intro" class="typewriter-wrap">
+    <h1>For My Jaan 💖</h1>
+    <div class="line"><span id="typed" class="typewriter"></span></div>
+  </div>
+
+  <div id="sceneArea" style="opacity:0;transform:translateY(16px);transition:all .9s;">
+    <div class="envelope" id="envelope">
+      <div class="env-flap">✉️</div>
+      <div class="letter"></div>
+    </div>
+
+    <img id="teddy" class="teddy" src="images/teaddy img.png" alt="teddy">
+    <div id="question" class="question">How much you think I love you?</div>
+
+    <div class="btns">
+      <button id="opt1" class="btn" disabled>💖 100%</button>
+      <button id="opt2" class="btn" disabled>❤️ More than 100%</button>
+    </div>
+
+    <div id="romCard" class="rom-card">
+      <div class="card-inner">
+        <div class="collage" id="collage">
+          <img src="images/Untitled 3 copy.png" alt="image1">
+          <img src="images/Untitled 3.png" alt="image2">
+          <img src="images/Untitled.png" alt="image3">
+        </div>
+        <div class="card-msg">
+          You’re my favorite reason to smile, my heartbeat, my forever. 💖<br><br>
+          Happy Birthday! 🎉 I wish that whatever you wish for comes true, and may you achieve everything you desire in life.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="finalScene" class="final-scene">
+    <h2>💞 Happy Happy Birthday, Jaan 💞</h2>
+    <p>All my love, always and forever and ever ✨</p>
+  </div>
+</div>
+
+<script>
+const typedEl=document.getElementById('typed');
+const introWrap=document.getElementById('intro');
+const sceneArea=document.getElementById('sceneArea');
+const envelope=document.getElementById('envelope');
+const teddy=document.getElementById('teddy');
+const question=document.getElementById('question');
+const opt1=document.getElementById('opt1');
+const opt2=document.getElementById('opt2');
+const romCard=document.getElementById('romCard');
+const finalScene=document.getElementById('finalScene');
+
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+async function typeLine(text,el){el.textContent='';for(let i=0;i<=text.length;i++){el.textContent=text.slice(0,i);await sleep(35);}}
+async function runTypewriter(){
+  const lines=[
+    "On the night you were born, the stars learned how to blush.",
+    "Tonight I write a thousand little reasons why you are my heartbeat.",
+    "Open this letter, Jaan — there's a small world of love inside."
+  ];
+  for(const line of lines){await typeLine(line,typedEl);await sleep(800);typedEl.textContent+='\n';}
+  await sleep(500);
+  introWrap.style.transition='all .9s';
+  introWrap.style.opacity='0';
+  introWrap.style.transform='translateY(-12px)';
+  await sleep(600);
+  introWrap.style.display='none';
+  sceneArea.style.opacity='1';
+  sceneArea.style.transform='translateY(0)';
+}
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  envelope.classList.add('show');
+  runTypewriter();
+});
+
+envelope.addEventListener('click',()=>{
+  if(envelope.classList.contains('open')) return;
+  envelope.classList.add('open');
+  setTimeout(()=>{
+    teddy.classList.add('show');
+    question.classList.add('show');
+    opt1.disabled=false;
+    opt2.disabled=false;
+  },900);
+});
+
+function showRomCard(){
+  opt1.disabled=true; opt2.disabled=true;
+  romCard.style.display='block';
+  setTimeout(()=>{
+    romCard.style.display='none';
+    finalScene.classList.add('show');
+    startPetals();
+  },15000);
+}
+opt1.addEventListener('click',showRomCard);
+opt2.addEventListener('click',showRomCard);
+
+async function startPetals(){
+  for(let i=0;i<100;i++){
+    const petal=document.createElement('div');
+    petal.className='petal';
+    petal.textContent='🌹';
+    petal.style.left=Math.random()*100+'vw';
+    petal.style.fontSize=12+Math.random()*22+'px';
+    document.body.appendChild(petal);
+    (function(p){
+      let top=-60;let left=parseFloat(p.style.left);
+      const fall=setInterval(()=>{
+        top+=2+Math.random()*3;
+        p.style.top=top+'px';
+        p.style.left=(left+Math.sin(top/50)*10)+'px';
+        if(top>window.innerHeight){clearInterval(fall);p.remove();}
+      },20);
+    })(petal);
+    await sleep(150);
+  }
+}
+</script>
+</body>
+</html>
